@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultimate Happy Birthday Greeting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@700&display=swap');
+
+    body {
+      background: radial-gradient(circle at 50% 40%, #fffde4 0%, #ffc1cc 100%);
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .birthday-container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cake-emoji {
+      font-size: 4em;
+      animation: bounce 1s infinite alternate;
+      display: block;
+      filter: drop-shadow(0 4px 8px #ffb6d3a2);
+    }
+
+    @keyframes bounce {
+      to { transform: translateY(-12px);}
+    }
+
+    .happy-birthday {
+      font-family: 'Pacifico', cursive;
+      font-size: 4em;
+      color: #c2185b;
+      margin-top: 16px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 10px #fff9, 0 1px 0 #ffb5e2;
+      background: linear-gradient(90deg, #ffb5e2, #fffde4, #c2fcb3, #a2d5ff);
+      background-size: 200%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbow 2.2s linear infinite;
+      transition: all .3s;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% }
+      100% { background-position: 100% }
+    }
+
+    .subtext {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25em;
+      color: #8d186c;
+      margin-bottom: 30px;
+      text-shadow: 0 1px 4px #fff5;
+      animation: fadeIn 1.8s both;
+      opacity: 0.9;
+      padding: 0 12vw;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 0.9; transform: translateY(0);}
+    }
+
+    .btn-celebrate {
+      padding: 18px 64px;
+      font-size: 1.2em;
+      font-family: 'Montserrat', sans-serif;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(90deg, #ffd6e0, #fffde4);
+      color: #c2185b;
+      font-weight: bold;
+      box-shadow: 0 2px 15px #f8bbd0ab;
+      cursor: pointer;
+      margin-top: 30px;
+      outline: none;
+      transition: background 0.3s, transform 0.15s;
+      z-index: 2;
+    }
+    .btn-celebrate:hover, .btn-celebrate:focus {
+      background: linear-gradient(90deg, #fffde4 50%, #ffd6e0 100%);
+      transform: scale(1.06);
+    }
+
+    /* Balloons Improved */
+    .balloon {
+      position: absolute;
+      bottom: -170px;
+      width: 55px;
+      height: 84px;
+      z-index: 15;
+      animation: flyup 10s cubic-bezier(0.28,0.7,0.32,1.02) infinite;
+      transform: translateX(0);
+      filter: drop-shadow(0 8px 13px #a2d5ff66);
+      will-change: transform;
+    }
+    .balloon1 { left: 8vw; animation-delay:0s;}
+    .balloon2 { left: 21vw; animation-delay:2s;}
+    .balloon3 { left: 54vw; animation-delay:4.3s;}
+    .balloon4 { left: 78vw; animation-delay:1.7s;}
+    .balloon5 { left: 89vw; animation-delay:3.3s;}
+    @keyframes flyup {
+      0%   { bottom:-100px; transform:translateX(0);}
+      18%  { transform: translateX(-18px) rotate(-6deg);}
+      33%  { transform: translateX(10px) rotate(8deg);}
+      40%  { transform: translateX(-6px) rotate(-3deg);}
+      53%  { transform: translateX(8px) rotate(7deg);}
+      68%  { transform: translateX(-14px) rotate(-7deg);}
+      100% { bottom:120vh; transform:translateX(0);}
+    }
+
+    /* Flying Bird Improved */
+    .bird {
+      position: absolute;
+      left: -110px;
+      top: 18vh;
+      z-index: 50;
+      width: 130px;
+      height: 90px;
+      pointer-events: none;
+      animation: birdfly 12s cubic-bezier(0.52,0.06,0.24,1.02) infinite;
+      will-change: left, top, transform;;
+    }
+    @keyframes birdfly {
+      0% { left: -110px; top: 18vh; transform: scaleY(1) rotate(-2deg);}
+      9% { left:12vw; top: 19vh; transform:rotate(-3deg);}
+      19%{ left:24vw; top: 12vh; transform: scaleY(1.09) rotate(-7deg);}
+      30% { left:38vw; top:23vh; }
+      43% { left:57vw; top:16vh; transform: scaleY(1.13) rotate(4deg);}
+      54% { left:80vw; top:12vh; transform:rotate(-3deg);}
+      68% { left:97vw; top:17vh; transform: scaleY(1) rotate(0);}
+      100%{left:120vw; top:22vh;}
+    }
+    .bird-body {
+      background: #ffe4b5;
+      border-radius: 60px 60px 60px 60px/55px 42px 60px 60px;
+      width: 90px;
+      height: 53px;
+      position: absolute;
+      left: 28px; top: 23px;
+      box-shadow: 0 6px 16px #e6d8be48;
+      border-bottom: 2px solid #ffd662;
+    }
+    .bird-wing {
+      background: linear-gradient(135deg,#ffd6e0 80%,#fffde4 100%);
+      width: 40px;
+      height: 40px;
+      position: absolute;
+      left: 70px; top: 20px;
+      border-radius: 60px 42px 70px 32px/40px 22px 90px 52px;
+      transform: rotate(12deg);
+      animation: wingflap 0.38s infinite alternate;
+      opacity: 0.97;
+      box-shadow: 0 10px 10px #ffc1e4a2;
+    }
+    @keyframes wingflap { to { transform: rotate(-22deg) scaleY(1.17); top: 7px; } }
+    .bird-eye {
+      background: #444;
+      width:9px; height:9px; border-radius:50%;
+      position:absolute; left:76px; top:36px;
+      box-shadow: 0 2px 2px #fff8;
+    }
+    .bird-beak {
+      border-left: 13px solid #ffd662;
+      border-top: 9px solid transparent;
+      border-bottom:7px solid transparent;
+      position: absolute; left: 91px; top: 38px;
+      width: 0; height: 0;
+    }
+    .bird-tail {
+      position: absolute; left:14px; top:41px;
+      width: 26px; height:12px;
+      background: linear-gradient(90deg,#fffde4 80%,#c2fcb3);
+      border-radius: 27px 9px 23px 13px/31px 13px 41px 17px;
+      transform: rotate(-25deg);
+      opacity: 0.96;
+    }
+
+    /* Mouse Character Improved (hops in, offers gift with animated lid)*/
+    #mouse-pop {
+      position: fixed;
+      left: 51vw;
+      bottom: -200px;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: bottom 0.4s cubic-bezier(.83,-0.02,.23,1.02);
+    }
+    #mouse-pop.visible {
+      bottom: 14vh;
+      transition: bottom 1.2s cubic-bezier(.77,.16,.27,1.12);
+      animation: mouse-hop 0.7s 1;
+    }
+    @keyframes mouse-hop {
+      0%   {bottom: -200px;}
+      20%  {bottom: 16vh;}
+      37%  {bottom: 10vh;}
+      49%  {bottom: 17vh;}
+      61%  {bottom: 13vh;}
+      80%  {bottom: 14vw;}
+      100% {bottom: 14vh;}
+    }
+    .mouse-body {
+      position: relative;
+      width: 99px;
+      height: 77px;
+      background: #f2e2c2;
+      border-radius: 60px 50px 60px 60px/65px 60px 80px 80px;
+      box-shadow: 0 2px 18px #d2c0ae7c;
+      z-index: 2;
+    }
+    .mouse-ear, .mouse-ear.right {
+      position: absolute;
+      background: #fffde4;
+      width: 44px;
+      height: 40px;
+      border-radius: 50%;
+      left: -30px; top: -20px;
+      border: 3.5px solid #f2e2c2;
+      box-shadow: 0 6px 16px #cec;
+    }
+    .mouse-ear.right {
+      left: 65px;
+      box-shadow: 0 8px 20px #ffc1cc54;
+    }
+    .mouse-eye {
+      position: absolute;
+      background: #242;
+      width: 7px; height: 10px; border-radius: 50%;
+      top: 29px;
+      left: 25px;
+      box-shadow: 0 2px 2px #fff8;
+    }
+    .mouse-eye.right { left: 59px;}
+    .mouse-nose {
+      position: absolute;
+      background: #e27498;
+      width: 11px; height: 9px; border-radius: 50%;
+      top: 49px; left: 47px;
+    }
+    .mouse-mouth {
+      position: absolute;
+      width: 26px; height:13px;
+      left: 38px; top: 61px;
+      border-radius:20px 0 20px 0/40px 0 40px 0;
+      border-bottom: 3.5px solid #e27498;
+    }
+    .mouse-whisker, .mouse-whisker.r {
+      position: absolute;
+      width: 33px; height:7px;
+      left: 15px; top: 58px; border-bottom: 2px solid #a9a;
+      transform: rotate(-10deg);
+    }
+    .mouse-whisker.r {
+      left: 54px; top: 58px; transform: rotate(12deg);
+    }
+    .mouse-gift {
+      position: absolute;
+      left: 27px; top: 75px;
+      width: 44px; height: 40px;
+      background: linear-gradient(135deg,#ffd6e0 80%,#fffde4 100%);
+      border-radius: 9px;
+      border: 2.5px solid #c2185b;
+      box-shadow: 0 3px 11px #c2185b2a;
+      display: flex; justify-content: center; align-items: center;
+      z-index: 3;
+      overflow: hidden;
+      font-size: 2em;
+    }
+    .mouse-gift-lid {
+      position: absolute;
+      left: 27px; top: 67px;
+      width: 44px; height: 13px;
+      background: #fffde4;
+      border-radius: 18px 18px 10px 10px/11px 11px 9px 10px;
+      border-top: 2.5px solid #c2185b;
+      z-index: 4;
+      animation: giftlid 2.3s .3s ease-in-out;
+      transform-origin: bottom;
+    }
+    #mouse-pop.visible .mouse-gift-lid {
+      animation: liftgiftlid 1.2s 0.6s forwards;
+    }
+    @keyframes liftgiftlid {
+      0% { transform: rotate(0deg);}
+      55%{ transform: rotate(-45deg);}
+      100%{ transform: rotate(-30deg) translateY(-22px);}
+    }
+    .mouse-gift-ribbon {
+      position: absolute;
+      left: 47px; top: 75px;
+      width: 5px; height: 42px;
+      background: #c2185b;
+      border-radius: 8px;
+      z-index: 5;
+    }
+    .mouse-surprise {
+      position: absolute;
+      left: 38px; top: 83px;
+      font-size: 1.25em;
+      color: #c2185b;
+      z-index: 6;
+      animation: popsurprise 1.1s both;
+      font-family: 'Pacifico', cursive;
+      display:none;
+      background: #fffde488;
+      border-radius: 5px;
+      padding: 3px 9px;
+    }
+    #mouse-pop.visible .mouse-surprise {
+      display:inline;
+      animation: popsurprise 1.4s 1.55s both;
+    }
+    @keyframes popsurprise {
+      0% {transform: scale(0.1); opacity:0;}
+      65% {transform: scale(1.2); opacity:0.7;}
+      100% {transform: scale(1); opacity:1;}
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      width: 28px; height:28px;
+      background: radial-gradient(circle, #fff8 60%, #ffc1cc 90%, transparent 99%);
+      border-radius: 50%;
+      opacity: 0.73;
+      z-index: 120;
+      animation: sparklefade 1.6s linear forwards;
+    }
+    @keyframes sparklefade {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 18;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- Flying Bird -->
+  <div class="bird">
+    <div class="bird-tail"></div>
+    <div class="bird-body"></div>
+    <div class="bird-wing"></div>
+    <div class="bird-eye"></div>
+    <div class="bird-beak"></div>
+  </div>
+
+  <!-- Balloons -->
+  <img src="https://emojiapi.dev/api/v1/1f388/64.png" class="balloon balloon1" alt="balloon">
+  <img src="https://emojiapi.dev/api/v1/1f388/64.png" class="balloon balloon2" alt="balloon">
+  <img src="https://emojiapi.dev/api/v1/1f388/64.png" class="balloon balloon3" alt="balloon">
+  <img src="https://emojiapi.dev/api/v1/1f388/64.png" class="balloon balloon4" alt="balloon">
+  <img src="https://emojiapi.dev/api/v1/1f388/64.png" class="balloon balloon5" alt="balloon">
+
+  <!-- Confetti -->
+  <canvas class="confetti"></canvas>
+
+  <div class="birthday-container">
+    <span class="cake-emoji">🎂🎈</span>
+    <span class="happy-birthday">Happy Birthday!</span>
+    <div class="subtext">
+      Happy birthday to you, my love.<br>
+      I hope your life stays filled with happiness, peace, and everything your heart wishes for.<br>
+      You deserve the best in every moment, today and always.
+    </div>
+    <button class="btn-celebrate" onclick="doMagic()">Celebrate!</button>
+  </div>
+  <!-- Mouse Popup -->
+  <div id="mouse-pop">
+    <div class="mouse-ear"></div>
+    <div class="mouse-ear right"></div>
+    <div class="mouse-body">
+      <div class="mouse-eye"></div>
+      <div class="mouse-eye right"></div>
+      <div class="mouse-nose"></div>
+      <div class="mouse-mouth"></div>
+      <div class="mouse-whisker"></div>
+      <div class="mouse-whisker r"></div>
+    </div>
+    <div class="mouse-gift">🎁</div>
+    <div class="mouse-gift-lid"></div>
+    <div class="mouse-gift-ribbon"></div>
+    <div class="mouse-surprise">🎊 The best surprise!</div>
+  </div>
+  <script>
+    // Birthday Sound
+    let audioPlayed = false;
+    function playBirthdaySound() {
+      if (!audioPlayed) {
+        const audio = new Audio('https://cdn.pixabay.com/audio/2022/07/26/audio_1202537222.mp3');
+        audio.volume = 0.35;
+        audio.play();
+        audioPlayed = true;
+      }
+    }
+
+    // Sparkles
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = (x-12) + 'px';
+      sparkle.style.top = (y-14) + 'px';
+      document.body.appendChild(sparkle);
+      setTimeout(()=>sparkle.remove(), 1250);
+    }
+    document.addEventListener('mousemove', e => {
+      if (Math.random() > 0.97) createSparkle(e.pageX, e.pageY);
+    });
+
+    // Confetti Animation
+    const colors = ["#ffc1cc", "#ffe082", "#c2fcb3", "#a2d5ff", "#eee", "#ffb5e2", "#ffe4e1", "#f8bbd0"];
+    const confettiCanvas = document.querySelector('.confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let running = false;
+
+    function randomBetween(a,b){ return a + Math.random() * (b - a); }
+    function ConfettiPiece() {
+      this.x = randomBetween(0, confettiCanvas.width);
+      this.y = randomBetween(-confettiCanvas.height, 0);
+      this.size = randomBetween(8, 18);
+      this.color = colors[Math.floor(randomBetween(0, colors.length))];
+      this.speed = randomBetween(2.6, 7);
+      this.rotation = randomBetween(0, 2*Math.PI);
+      this.spin = randomBetween(-0.05, 0.04);
+      this.opacity = randomBetween(.7,1);
+      this.shape = Math.random() > 0.4 ? "ellipse" : "rect";
+    }
+    ConfettiPiece.prototype.update = function() {
+      this.y += this.speed;
+      this.x += Math.sin(this.y / 42) * 5.8;
+      this.rotation += this.spin;
+      if(this.y > confettiCanvas.height + 21) {
+        this.y = randomBetween(-24, 0);
+        this.x = randomBetween(0, confettiCanvas.width);
+        this.speed = randomBetween(2.4, 7);
+      }
+    };
+    ConfettiPiece.prototype.draw = function(ctx) {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+      ctx.fillStyle = this.color;
+      if(this.shape === 'ellipse') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI*2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+      }
+      ctx.restore();
+    };
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startConfetti() {
+      running = true;
+      confettiPieces = [];
+      for(let i=0;i<120;i++) {
+        confettiPieces.push(new ConfettiPiece());
+      }
+      animateConfetti();
+      setTimeout(()=> {
+        running = false;
+      }, 3500);
+    }
+    function animateConfetti() {
+      ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+      confettiPieces.forEach(p=>{
+        p.update();
+        p.draw(ctx);
+      });
+      if(running) requestAnimationFrame(animateConfetti);
+      else setTimeout(()=>ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height),300);
+    }
+
+    // Mouse Pops Up With Surprise
+    function showMouseSurprise() {
+      const mouse = document.getElementById('mouse-pop');
+      mouse.classList.add('visible');
+      setTimeout(()=>{
+        mouse.classList.remove('visible');
+      }, 3900);
+    }
+
+    // Button does all magic!
+    function doMagic() {
+      playBirthdaySound();
+      startConfetti();
+      showMouseSurprise();
+    }
+  </script>
+</body>
+</html>
